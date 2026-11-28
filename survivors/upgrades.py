@@ -34,8 +34,11 @@ def _knife(game):
     game.knives.count += 1
 
 
+def _knife_size(game):
+    game.knives.knife_radius *= 1.25
+
+
 UPGRADES = [
-    
     ("+25% dano", _damage),
     ("+15% cadência de tiro", _speed_fire),
     ("+1 projétil", _multishot),
@@ -43,6 +46,7 @@ UPGRADES = [
     ("+10% velocidade", _move),
     ("+40% alcance do íman", _magnet),
     ("+1 faca orbital", _knife),
+    ("+25% tamanho das facas", _knife_size),
 ]
 
 

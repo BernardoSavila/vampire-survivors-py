@@ -122,7 +122,7 @@ class Game:
         for g in self.gems:
             if g.pos.distance_to(self.player.pos) < g.radius + self.player.radius:
                 if self.player.add_xp(g.value):
-                    self.choices = random_choices(3)
+                    self.choices = random_choices(self, 3)
                     self.state = "levelup"
             else:
                 remaining.append(g)

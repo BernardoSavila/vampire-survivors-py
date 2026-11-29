@@ -38,17 +38,31 @@ def _knife_size(game):
     game.knives.knife_radius *= 1.25
 
 
+def _always(game):
+    return True
+
+
+def _has_knives(game):
+    return game.knives.count > 0
+
+
 UPGRADES = [
-    ("+25% dano", _damage),
-    ("+15% cadência de tiro", _speed_fire),
-    ("+1 projétil", _multishot),
-    ("+25 vida máx. (e cura)", _hp),
-    ("+10% velocidade", _move),
-    ("+40% alcance do íman", _magnet),
-    ("+1 faca orbital", _knife),
-    ("+25% tamanho das facas", _knife_size),
+    ("+25% dano", _damage, _always),
+    ("+15% cadência de tiro", _speed_fire, _always),
+    ("+1 projétil", _multishot, _always),
+    ("+25 vida máx. (e cura)", _hp, _always),
+    ("+10% velocidade", _move, _always),
+    ("+40% alcance do íman", _magnet, _always),
+    ("+1 faca orbital", _knife, _always),
+    ("+25% tamanho das facas", _knife_size, _has_knives),
 ]
 
+def random_choices(game, n=3):
+    available = [(name, apply) for name, apply, condition in UPGRADES if condition(game)]
+    return random.sample(available, min(n, len(available)))
 
-def random_choices(n=3):
-    return random.sample(UPGRADES, n)
+
+
+
+    
+    

@@ -8,7 +8,7 @@ from . import settings as S
 from .enemy import Enemy, XPGem
 from .player import Player
 from .upgrades import random_choices
-from .weapons import OrbitingKnives, Weapon
+from .weapons import OrbitingKnives, Shockwave, Weapon
 
 
 class Game:
@@ -25,6 +25,7 @@ class Game:
         self.player = Player()
         self.weapon = Weapon()
         self.knives = OrbitingKnives()
+        self.shockwave = Shockwave()
         self.enemies = []
         self.projectiles = []
         self.gems = []
@@ -68,6 +69,7 @@ class Game:
             e.update(dt, self.player.pos)
         self.weapon.update(dt, self.player, self.enemies, self.projectiles)
         self.knives.update(dt, self.player, self.enemies)
+        self.shockwave.update(dt, self.player, self.enemies)
         for p in self.projectiles:
             p.update(dt)
         for g in self.gems:
@@ -140,6 +142,7 @@ class Game:
             e.draw(self.screen, camera)
         for p in self.projectiles:
             p.draw(self.screen, camera)
+        self.shockwave.draw(self.screen, camera, self.player)
         self.knives.draw(self.screen, camera, self.player)
         self.player.draw(self.screen, camera)
 

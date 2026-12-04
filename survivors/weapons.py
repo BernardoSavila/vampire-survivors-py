@@ -86,3 +86,39 @@ class OrbitingKnives:
         for pos in self.positions(player):
             pygame.draw.circle(screen, S.YELLOW, pos - camera, self.knife_radius)
             pygame.draw.circle(screen, S.WHITE, pos - camera, self.knife_radius, 2)
+
+
+class Shockwave:
+    """Um pulso À volta do jogador que fere todos os inimigos."""
+
+    def __init__(self):
+        self.active = False      # só passa a ser true quando o jogador escolhe a melhoria
+        self.cooldown = 3.0      # segundos entre pulsos
+        self.radius = 140
+        self.damage = 15
+        self.timer = 0.0        # tempo até ao próximo pulso
+        self.flash_time = 0.25  # duração do anel visual
+        self.flash = 0.0        # tempo restante de anel ( 0 = invisivel )
+
+
+    
+    def update(self, dt, player, enemies):
+        if not self.active:
+            return
+        self.flash = max(0.0, self.flash - dt)
+        self.timer -= dt
+        if self.timer > 0:
+            return
+        self.timer = self.cooldown
+        self.flash = self.flash_time
+        for e in enemies:
+            if player.pos.distance_to(e.pos) < self.radius + e.radius:
+                e.hp -= self.damage
+
+
+    def draw(self, screen, camera, player):
+        if self.flash <= 0:
+            return
+        progress = 1 - self.flash / self.flash_time    # 0 no início, 1 no fim
+        current_radius = max(1, int(self.radius * progress))
+        pygame.draw.circle(screen, S.PURPLE, player.pos - camera, current_radius, 3)
